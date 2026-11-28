@@ -1,6 +1,6 @@
 # ecp5dsp
 
-For details about this project: https://github.com/ecp5dsp
+CI job to build a linux release of yosys/nextpnr with complete ECP5 DSP tile support. For more details about this project: https://github.com/ecp5dsp
 
 ## Install (from last release)
 
