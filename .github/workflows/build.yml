@@ -1,0 +1,30 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  linux-x64:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch sources
+        run: scripts/fetch.sh
+      - name: Build and test
+        run: ENGINE=docker scripts/container-build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecp5dsp-linux-x64
+          path: build/ecp5dsp-linux-x64.tar.gz
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" build/ecp5dsp-linux-x64.tar.gz --generate-notes
